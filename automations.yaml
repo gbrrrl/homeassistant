@@ -1,0 +1,37 @@
+- id: '1750808024232'
+  alias: Turn On Lights At Night
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunset
+    offset: 0
+  conditions: []
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    data: {}
+    target:
+      device_id: 58fba1d1c849a2ee9185f70e3f5f3f4e
+  mode: single
+- id: '1750808266307'
+  alias: Turn Off Lights In Morning
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunrise
+    offset: 0
+  conditions: []
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    data: {}
+    target:
+      device_id: 58fba1d1c849a2ee9185f70e3f5f3f4e
+  mode: single
+- id: '2786658435428'
+  alias: New Automation
+  description: ''
+  triggers: []
+  conditions: []
+  actions: []
+  mode: single

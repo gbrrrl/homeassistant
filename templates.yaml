@@ -1,0 +1,33 @@
+##### RSS Feed Items ###############
+- trigger:
+    - trigger: event
+      event_type: feedreader
+  action:
+    - variables:
+        rss_titles: "{{ state_attr('sensor.rss_feed_items', 'titles') }}"
+        rss_links: "{{ state_attr('sensor.rss_feed_items', 'links') }}"
+        event_title: "{{ trigger.event.data.title }}"
+        event_link: "{{ trigger.event.data.link }}"
+  sensor:
+    - name: RSS Feed Items
+      unique_id: 00b623bf-d8f5-4667-9153-0c82c408a68b
+      icon: mdi:newspaper
+      state: >
+        {{ now() }}
+      attributes:
+        titles: >
+          {% if rss_titles == None %}
+            {% set rss_titles = [] %}
+          {% endif %}
+          {% if (event_title not in rss_titles) and (event_link not in rss_links) %}
+            {% set rss_titles = [event_title] + rss_titles %}
+          {% endif %}
+          {{ rss_titles[:5] }}
+        links: >
+          {% if rss_links == None %}
+            {% set rss_links = [] %}
+          {% endif %}
+          {% if (event_title not in rss_titles) and (event_link not in rss_links) %}
+            {% set rss_links = [event_link] + rss_links %}
+          {% endif %}
+          {{ rss_links[:5] }}
